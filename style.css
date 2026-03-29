@@ -1,0 +1,251 @@
+body {
+    background-color: #141414;
+    color: #fff;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: 'Geist', sans-serif;
+}
+
+/* Estilos para light mode */
+.light-mode {
+    background: #f5f5f5; /* Fundo claro */
+    color: #000; /* Texto escuro */
+}
+
+.light-mode .profile {
+    background: rgba(255, 255, 255, 0.8); /* Fundo claro para perfis */
+    border: 1px solid #ddd; /* Borda leve */
+}
+
+.light-mode .profile img {
+    background: #fff; /* Fundo claro para imagens */
+}
+
+.light-mode .profile:hover img {
+    border-color: #333; /* Borda escura no hover */
+}
+
+.conteudo-principal {
+    text-align: center;
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 3.5vw;
+    font-weight: 300;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+#theme-toggle {
+    position: fixed; /* Posiciona fixo no canto superior direito */
+    top: 1rem; /* 1rem do topo */
+    right: 1rem; /* 1rem da direita */
+    background: rgba(20, 20, 20, 0.7); /* Fundo similar aos perfis */
+    color: #fff; /* Texto branco */
+    border: none; /* Remove borda */
+    padding: 0.5rem; /* Padding interno */
+    border-radius: 50%; /* Bordas arredondadas para forma circular */
+    cursor: pointer; /* Cursor de mão */
+    font-size: 1.5rem; /* Tamanho da fonte para o ícone */
+    width: 3rem; /* Largura fixa */
+    height: 3rem; /* Altura fixa */
+    display: flex; /* Flex para centralizar o ícone */
+    align-items: center; /* Centraliza verticalmente */
+    justify-content: center; /* Centraliza horizontalmente */
+    transition: background 0.3s; /* Transição suave */
+    z-index: 1000; /* Garante que fique acima de outros elementos */
+}
+
+#theme-toggle:hover {
+    background: rgba(20, 20, 20, 0.9); /* Fundo mais escuro no hover */
+}
+
+.light-mode #theme-toggle {
+    background: rgba(255, 255, 255, 0.8); /* Fundo claro no light mode */
+    color: #000; /* Texto escuro */
+}
+
+.light-mode #theme-toggle:hover {
+    background: rgba(255, 255, 255, 1); /* Fundo branco no hover */
+}
+
+.lista-perfis {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2vw;
+    margin-bottom: 50px;
+    list-style: none;
+    padding: 0;
+}
+
+.item-perfil {
+    width: 10vw;
+    min-width: 120px;
+    max-width: 200px;
+}
+
+.perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+
+.avatar-container {
+    margin: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icone-avatar {
+    width: 100%;
+    height: 100%;
+}
+
+.icone-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    outline: 2px solid transparent;
+    transition: outline-color 0.3s;
+}
+
+
+.nome-perfil {
+    font-size: 1.2vw;
+    margin-top: 8px;
+    color: #808080;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+
+.perfil:hover img {
+    outline-color: #fff;
+}
+
+.perfil:hover .nome-perfil {
+    color: #fff;
+}
+
+.gerenciar {
+    margin-top: 20px;
+}
+
+.botao-gerenciar {
+    background: transparent;
+    border: 1px solid grey;
+    color: grey;
+    padding: 10px 30px;
+    font-size: 1vw;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    font-weight: 200;
+    transition: all 0.3s;
+}
+
+.botao-gerenciar:hover {
+    border-color: #e5e5e5;
+    color: #e5e5e5;
+}
+
+/* Responsividade para dispositivos móveis */
+@media (max-width: 768px) {
+	main {
+		margin-top: 4rem; /* Adiciona margem superior para evitar cortes em telas menores */
+		min-height: auto; /* Permite que o conteúdo se ajuste à altura da tela */
+		padding: 1rem; /* Adiciona padding para evitar cortes em telas menores */
+	}	
+    header h1 {
+        font-size: 2rem; /* Reduz o tamanho do título para telas menores */
+        margin-bottom: 2rem; /* Ajusta o espaço abaixo do título */		
+    }
+
+    .profiles li ul {
+        flex-wrap: wrap; /* Permite que os perfis quebrem para a próxima linha */
+        gap: 1.5rem; /* Mantém o espaço entre os perfis */
+    }
+
+    .profile {
+        width: calc(50% - 0.75rem); /* Define largura para dois perfis por linha */
+        box-sizing: border-box; /* Inclui padding e borda na largura */
+        padding: 1rem 1.5rem 0.5rem 1.5rem; /* Ajusta o espaçamento interno */
+    }
+
+    .profile img {
+        width: 100px; /* Reduz o tamanho da imagem */
+        height: 100px; /* Reduz o tamanho da imagem */
+    }
+
+    .profile p {
+        font-size: 1rem; /* Reduz o tamanho da fonte do nome */
+    }
+}
+
+/* Responsividade para telas muito pequenas */
+@media (max-width: 480px) {
+	main {
+		margin-top: 4rem; /* Adiciona margem superior para evitar cortes em telas menores */
+		min-height: auto; /* Permite que o conteúdo se ajuste à altura da tela */
+		padding: 1rem; /* Adiciona padding para evitar cortes em telas menores */
+	}	
+    header h1 {
+        font-size: 1.5rem; /* Reduz ainda mais o tamanho do título */
+        margin-bottom: 1.5rem; /* Ajusta o espaço abaixo */	
+    }
+
+    .profiles li ul {
+        gap: 1rem; /* Reduz o espaço entre os perfis */
+    }
+
+    .profile {
+        padding: 0.5rem 1rem 0.25rem 1rem; /* Reduz o padding */
+    }
+
+    .profile img {
+        width: 80px; /* Reduz o tamanho da imagem */
+        height: 80px; /* Reduz o tamanho da imagem */
+    }
+
+    .profile p {
+        font-size: 0.9rem; /* Reduz a fonte */
+    }
+}
+
+/* Responsividade para tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+	main {
+		margin-top: 4rem; /* Adiciona margem superior para evitar cortes em telas menores */
+		min-height: auto; /* Permite que o conteúdo se ajuste à altura da tela */
+		padding: 1rem; /* Adiciona padding para evitar cortes em telas menores */
+	}	
+    header h1 {
+        font-size: 2rem; /* Reduz o tamanho do título para tablets para evitar cortes */
+        letter-spacing: 0.5px; /* Reduz o espaçamento entre letras para caber melhor */	
+    }
+
+    .profiles li ul {
+        gap: 1.5rem; /* Reduz o espaço entre os perfis para caber na tela */
+    }
+
+    .profile {
+        padding: 1rem 1.5rem 0.5rem 1.5rem; /* Reduz o padding para economizar espaço */
+    }
+
+    .profile img {
+        width: 100px; /* Reduz o tamanho da imagem */
+        height: 100px; /* Reduz o tamanho da imagem */
+    }
+}
